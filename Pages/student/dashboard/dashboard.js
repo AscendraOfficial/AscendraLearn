@@ -24,6 +24,27 @@ async function verifySession() {
 		localStorage.setItem("USERNAME", data.username);
 
 		const hour = new Date().getHours();
+		byId("todayDate").textContent = new Intl.DateTimeFormat(undefined, { dateStyle: "full" }).format(new Date());
+		const goalKey = "learnStudyGoal:" + data.account_id;
+		const day = new Date().toDateString();
+		try {
+			const saved = JSON.parse(localStorage.getItem(goalKey) || "null");
+			if (saved?.day === day) byId("studyGoal").value = saved.goal;
+		} catch {
+			// An invalid saved goal should not prevent login.
+		}
+		byId("studyPlanForm").addEventListener("submit", event => {
+			event.preventDefault();
+			const goal = byId("studyGoal").value.trim();
+			if (!goal) return;
+			localStorage.setItem(goalKey, JSON.stringify({ day, goal }));
+			byId("goalStatus").textContent = "Goal saved for today.";
+		});
+		byId("clearGoal").addEventListener("click", () => {
+			localStorage.removeItem(goalKey);
+			byId("studyGoal").value = "";
+			byId("goalStatus").textContent = "Goal cleared.";
+		});
 		byId("greeting").textContent = hour < 12 ? "Good morning," : hour < 18 ? "Good afternoon," : "Good evening,";
 		byId("name").textContent = data.username;
 		byId("profilePic").textContent = data.username.charAt(0).toUpperCase();
@@ -35,29 +56,13 @@ async function verifySession() {
 }
 
 byId("logoutButton").addEventListener("click", logout);
-byId("joinClassroom").addEventListener("click", () => {
-	const options = byId("joinOptions");
-	options.hidden = !options.hidden;
-	byId("joinClassroom").setAttribute("aria-expanded", String(!options.hidden));
-});
-byId("withCode").addEventListener("click", () => {
-	byId("codePopup").hidden = false;
-	byId("scanQR").hidden = true;
-	byId("classroomCode").focus();
-});
-byId("withQR").addEventListener("click", () => {
-	byId("codePopup").hidden = true;
-	byId("scanQR").hidden = false;
-});
-byId("enterCode").addEventListener("submit", event => {
-	event.preventDefault();
-	alert("Classroom joining is not available yet.");
-});
 byId("classroomButton").addEventListener("click", () => window.location.href = "../classrooms/classrooms.html");
 byId("homeButton").addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 for (const id of ["leaderboardButton", "settingsButton", "messagesButton"]) {
 	byId(id).addEventListener("click", () => alert("Coming soon!"));
 }
+
+byId("openClassrooms").addEventListener("click", () => window.location.href = "../classrooms/classrooms.html");
 
 verifySession();
 
