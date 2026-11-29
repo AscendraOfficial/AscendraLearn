@@ -1,0 +1,49 @@
+:root {
+    font-family: system-ui, sans-serif;
+    color: #172b4d;
+    background: #f3f7ff;
+    --blue: #2563eb;
+    --border: #dce6f5;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100vh; }
+button, input { font: inherit; }
+button { cursor: pointer; border: 0; border-radius: 10px; padding: 12px 18px; background: var(--blue); color: white; font-weight: 600; }
+button:hover { filter: brightness(.94); }
+button:focus-visible, input:focus-visible { outline: 3px solid #60a5fa; outline-offset: 3px; }
+#sidebar { position: fixed; inset: 0 auto 0 0; width: 240px; padding: 24px 16px; background: #fff; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; overflow: auto; }
+#sidebar h1 { color: var(--blue); font-size: 23px; margin: 8px 8px 24px; }
+#sidebar button { display: flex; align-items: center; gap: 12px; text-align: left; background: transparent; color: #344766; }
+#sidebar button br { display: none; }
+#sidebar button i { width: 24px; text-align: center; }
+#sidebar button:hover { background: #eff6ff; }
+#sidebar button.current { background: #dbeafe; color: #1d4ed8; }
+#logoutButton { margin-top: auto; }
+header, main { margin-left: 240px; padding: 24px clamp(16px, 4vw, 48px); }
+header { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+header h2 { margin-right: auto; }
+#profilePic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #dbeafe; color: #1d4ed8; font-weight: 700; }
+#asnp { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 0 16px; }
+#asnp h3::before { content: "Points: "; }
+main { display: grid; gap: 24px; }
+#classrooms, #dueSoon { background: white; border: 1px solid var(--border); border-radius: 20px; padding: 24px; box-shadow: 0 8px 24px #173a7310; }
+main h2 { margin-top: 0; }
+#noClassrooms { border: 1px dashed #b8c9e5; border-radius: 14px; padding: 24px; text-align: center; }
+#joinOptions { margin-top: 16px; }
+#joinOptions button { margin: 4px; }
+#codePopup, #scanQR { max-width: 420px; margin: 16px auto 0; padding: 20px; background: #eff6ff; border-radius: 12px; }
+#enterCode { display: grid; gap: 10px; text-align: left; }
+#enterCode input { width: 100%; padding: 12px; border: 1px solid #aabbd6; border-radius: 8px; }
+#enterCode p, #noneSoon { color: #526783; }
+#all-classrooms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px; }
+#sessionStatus { padding: 32px; text-align: center; }
+@media (max-width: 760px) {
+    #sidebar { position: static; width: 100%; flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--border); padding: 12px; }
+    #sidebar h1 { width: 100%; margin: 4px; }
+    #sidebar button { flex: 1 1 120px; font-size: 14px; }
+    #logoutButton { margin-top: 0; }
+    header, main { margin-left: 0; padding: 16px; }
+    header h2 { font-size: 20px; }
+    #classrooms, #dueSoon { padding: 18px; }
+}
