@@ -60,3 +60,7 @@ for (const id of ["leaderboardButton", "settingsButton"]) {
 }
 
 verifySession();
+
+function goTo(url) {
+	window.location.href = url
+}
