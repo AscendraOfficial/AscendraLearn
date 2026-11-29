@@ -12,7 +12,7 @@
 	<p id="sessionStatus" role="status">Checking your session…</p>
 	<header hidden>
 		<h2><span id="greeting"></span> <span id="name"></span></h2>
-		<h2>Dashboard</h2>
+		<p id="todayDate"></p>
 		<div id="profilePic"></div>
 		<div id="asnp">
 			<h3><!-- coin pic will be here --><span id="asnpPH">—</span></h3>
@@ -29,34 +29,28 @@
 	</nav>
 
 	<main hidden>
-		<div id="classrooms">
-			<h2>My Classrooms</h2>
-			<div id="noClassrooms">
-				<button id="joinClassroom">Join a Classroom</button>
-
-				<div id="joinOptions" hidden>
-					<button id="withCode">Join with a code</button>
-					<button id="withQR">Join with a QR code</button>
-					<div id="codePopup" hidden>
-						<form id="enterCode">
-							<label for="classroomCode">Classroom code</label>
-							<input id="classroomCode" type="text" placeholder="e.g. J6d9WB" required>
-							<button id="submitClassroomCode" type="submit">Join Classroom*</button>
-							<p>*Your teacher will accept your request</p>
-						</form>
-					</div>
-					<div id="scanQR" hidden>
-						QR joining is coming soon.
-					</div>
-				</div>
-			</div>
-
-			<div id="all-classrooms">
-
-			</div>
-
-		</div>
-
+			<section class="home-hero">
+				<p>YOUR LEARNING SPACE</p>
+				<h1>Learn together. Reach higher.</h1>
+				<p>Plan your day, stay focused and keep track of your learning.</p>
+				<button id="openClassrooms">Explore my classrooms</button>
+			</section>
+			<section class="home-overview" aria-label="Learning overview">
+				<article><i class="fa-solid fa-chalkboard"></i><h3>Classrooms</h3><strong>—</strong><p>Joined classes</p></article>
+				<article><i class="fa-solid fa-list-check"></i><h3>Assignments</h3><strong>—</strong><p>Upcoming work</p></article>
+				<article><i class="fa-solid fa-star"></i><h3>Classroom points</h3><strong>—</strong><p>Learning progress</p></article>
+			</section>
+			<section class="home-panel">
+				<h2>My study plan</h2>
+				<p>Choose one thing to focus on today. Saved on this device for your account.</p>
+				<form id="studyPlanForm">
+					<label for="studyGoal">Today’s goal</label>
+					<input id="studyGoal" maxlength="160" placeholder="e.g. Review science notes" required>
+					<button type="submit">Save goal</button>
+					<button id="clearGoal" type="button">Clear</button>
+				</form>
+				<p id="goalStatus" role="status"></p>
+			</section>
 		<div id="dueSoon">
 			<h2>Due Soon</h2>
 			<div id="noneSoon">
