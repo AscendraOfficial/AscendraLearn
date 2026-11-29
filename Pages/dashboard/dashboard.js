@@ -1,3 +1,5 @@
+import { fetchSession } from "./api.js";
+
 async function verifySession() {
     const token = sessionStorage.getItem("AUTH_TOKEN");
 
@@ -7,14 +9,7 @@ async function verifySession() {
     }
 
     try {
-        const response = await fetch(
-            "https://ascendra-oc22.onrender.com/sync/session",
-            {
-                headers: {
-                    "Authorization": `Bearer ${token}`
-                }
-            }
-        );
+        const response = await fetchSession(token);
 
         if (response.status === 401 || response.status === 403) {
             sessionStorage.removeItem("AUTH_TOKEN");
