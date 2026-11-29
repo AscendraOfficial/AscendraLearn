@@ -1,0 +1,84 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    color: #172554;
+    background: linear-gradient(135deg, #f5f7fa, #e0eaff);
+    text-align: center;
+}
+
+main {
+    width: min(100%, 680px);
+    padding: clamp(28px, 6vw, 64px);
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(37, 99, 235, 0.12);
+}
+
+.brand {
+    color: #2563eb;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-size: clamp(32px, 6vw, 56px);
+    margin: 24px 0;
+    line-height: 1.1;
+}
+
+.intro {
+    color: #475569;
+    line-height: 1.6;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 32px 0 20px;
+}
+
+.actions a {
+    padding: 12px 24px;
+    border: 1px solid #2563eb;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.primary {
+    background: #2563eb;
+    color: white;
+}
+
+.primary:hover {
+    background: #1d4ed8;
+}
+
+.secondary {
+    color: #2563eb;
+}
+
+.secondary:hover {
+    background: #eff6ff;
+}
+
+.note, footer {
+    font-size: 14px;
+    color: #475569;
+}
+
+footer {
+    margin-top: 24px;
+}
