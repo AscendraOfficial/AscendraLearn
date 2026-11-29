@@ -19,7 +19,8 @@ if (loginForm) {
                 const data = await response.json();
                 sessionStorage.setItem("ACCOUNT_ID", data.account_id);
                 sessionStorage.setItem("USERNAME", data.username);
-                alert("Login successful!");
+				sessionStorage.setItem("AUTH_TOKEN", data.token);
+                window.location.href = "../../dashboard/dashboard.html";
             } else {
                 alert("Login failed!");
             }
