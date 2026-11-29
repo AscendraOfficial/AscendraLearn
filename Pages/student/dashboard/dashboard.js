@@ -5,13 +5,13 @@ const byId = (id) => document.getElementById(id);
 
 function logout() {
     for (const key of ["AUTH_TOKEN", "ACCOUNT_ID", "USERNAME"]) {
-        sessionStorage.removeItem(key);
+        localStorage.removeItem(key);
     }
     window.location.replace(loginPath);
 }
 
 async function verifySession() {
-    const token = sessionStorage.getItem("AUTH_TOKEN");
+    const token = localStorage.getItem("AUTH_TOKEN");
     if (!token) return logout();
 
     try {
@@ -20,8 +20,8 @@ async function verifySession() {
         if (!response.ok) throw new Error("Session request failed");
 
         const data = await response.json();
-        sessionStorage.setItem("ACCOUNT_ID", data.account_id);
-        sessionStorage.setItem("USERNAME", data.username);
+        localStorage.setItem("ACCOUNT_ID", data.account_id);
+        localStorage.setItem("USERNAME", data.username);
 
         const hour = new Date().getHours();
         byId("greeting").textContent = hour < 12 ? "Good morning," : hour < 18 ? "Good afternoon," : "Good evening,";
