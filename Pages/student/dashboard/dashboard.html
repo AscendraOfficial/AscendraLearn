@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ascendra Learn | Home</title>
+    <link rel="stylesheet" href="dashboard.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <script type="module" src="dashboard.js"></script>
+</head>
+<body>
+	<header>
+		<h2><span id="greeting"></span> <span id="name"></span></h2>
+		<div id="profilePic"></div>
+		<div id="asnp">
+			<h3><!-- coin pic will be here --><span id="asnpPH"></span></h3>
+		</div>
+	</header>
+	<div id="sidebar">
+		<h1>AscendraLearn</h1>
+		<a><button id="homeButton" id="current"><i class="fa-solid fa-mug-saucer"></i><br>Home</button></a>
+		<a><button id="classroomButton"><i class="fa-solid fa-chalkboard"></i><br>My Classrooms</button></a>
+		<a><button id="leaderboardButton"><i class="fa-solid fa-ranking-star"></i><br>Leaderboard</button></a>
+		<a><button id="settingsButton"><i class="fa-solid fa-gears"></i><br>Settings</button></a>
+		<a><button id="logoutButton"><i class="fa-solid fa-right-from-bracket"></i><br>Log out</button></a>
+	</div>
+
+	<main>
+		<div id="classrooms">
+			<h2>My Classrooms</h2>
+			<div id="noClassrooms">
+				<button id="joinClassroom">Join a Classroom</button>
+
+				<div>
+					<button id="withCode">Join with a code</button>
+					<button id="withQR">Join with a QR code</button>
+					<div id="codePopup">
+						<form id="enterCode">
+							<input type="text" placeholder="e.g. J6d9WB" required>
+							<button id="joinClassroom">Join Classroom*</button>
+							<p>*Your teacher will accept your request</p>
+						</form>
+					</div>
+					<div id="scanQR">
+						<!-- Will add later -->
+					</div>
+				</div>
+			</div>
+
+			<div id="all-classrooms">
+
+			</div>
+
+		</div>
+
+		<div id="dueSoon">
+			<div id="noneSoon">
+				<p><i class="fa-regular fa-face-grin"></i> YAY you don't have anything due soon</p>
+			</div>
+		</div>
+	</main>
+</body>
+</html>
