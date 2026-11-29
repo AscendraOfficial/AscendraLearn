@@ -17,9 +17,9 @@ if (loginForm) {
 
             if (response.ok) {
                 const data = await response.json();
-                sessionStorage.setItem("ACCOUNT_ID", data.account_id);
-                sessionStorage.setItem("USERNAME", data.username);
-				sessionStorage.setItem("AUTH_TOKEN", data.token);
+                localStorage.setItem("ACCOUNT_ID", data.account_id);
+                localStorage.setItem("USERNAME", data.username);
+				localStorage.setItem("AUTH_TOKEN", data.token);
                 window.location.href = "../../student/dashboard/dashboard.html";
             } else {
                 alert("Login failed!");
