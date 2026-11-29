@@ -11,15 +11,17 @@
         <h1>Welcome to <a id="ascendraLogo">Ascendra!</a></h1>
         <h2>Sign Up</h2>
 
-        <input type="text" id="name" placeholder="First name" required>
+        <input type="text" id="name" maxlength="60" autocomplete="given-name" placeholder="First name" required>
 
-        <input type="text" id="surname" placeholder="Last name" required>
+        <input type="text" id="surname" maxlength="60" autocomplete="family-name" placeholder="Last name" required>
 
-        <input type="text" id="username" placeholder="Username" required>
+        <input type="text" id="username" maxlength="20" autocomplete="username" placeholder="Username" required>
 
-        <input type="password" id="password" placeholder="Password" required>
+        <input type="password" id="password" maxlength="128" autocomplete="new-password" aria-describedby="passwordRules" placeholder="Password" required>
 
-        <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+        <input type="password" id="confirmPassword" maxlength="128" autocomplete="new-password" placeholder="Confirm password" required>
+
+        <p id="passwordRules">Use 15+ characters, or 8+ with an uppercase letter, a number and a special character.</p>
 
         <input type="submit" value="Sign Up">
 
@@ -27,5 +29,6 @@
             <a href="../login/login.html">Log In</a>
         </p>
     </form>
+    <script src="../auth.js" defer></script>
 </body>
 </html>
