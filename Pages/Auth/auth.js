@@ -20,7 +20,7 @@ if (loginForm) {
                 sessionStorage.setItem("ACCOUNT_ID", data.account_id);
                 sessionStorage.setItem("USERNAME", data.username);
 				sessionStorage.setItem("AUTH_TOKEN", data.token);
-                window.location.href = "../../dashboard/dashboard.html";
+                window.location.href = "../../student/dashboard/dashboard.html";
             } else {
                 alert("Login failed!");
             }
