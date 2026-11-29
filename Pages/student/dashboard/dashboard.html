@@ -9,40 +9,42 @@
     <script type="module" src="dashboard.js"></script>
 </head>
 <body>
-	<header>
+	<p id="sessionStatus" role="status">Checking your session…</p>
+	<header hidden>
 		<h2><span id="greeting"></span> <span id="name"></span></h2>
 		<div id="profilePic"></div>
 		<div id="asnp">
-			<h3><!-- coin pic will be here --><span id="asnpPH"></span></h3>
+			<h3><!-- coin pic will be here --><span id="asnpPH">—</span></h3>
 		</div>
 	</header>
-	<div id="sidebar">
+	<nav hidden id="sidebar" aria-label="Main navigation">
 		<h1>AscendraLearn</h1>
-		<a><button id="homeButton" id="current"><i class="fa-solid fa-mug-saucer"></i><br>Home</button></a>
-		<a><button id="classroomButton"><i class="fa-solid fa-chalkboard"></i><br>My Classrooms</button></a>
-		<a><button id="leaderboardButton"><i class="fa-solid fa-ranking-star"></i><br>Leaderboard</button></a>
-		<a><button id="settingsButton"><i class="fa-solid fa-gears"></i><br>Settings</button></a>
-		<a><button id="logoutButton"><i class="fa-solid fa-right-from-bracket"></i><br>Log out</button></a>
-	</div>
+		<button id="homeButton" class="current" aria-current="page"><i class="fa-solid fa-mug-saucer"></i><br>Home</button>
+		<button id="classroomButton"><i class="fa-solid fa-chalkboard"></i><br>My Classrooms</button>
+		<button id="leaderboardButton"><i class="fa-solid fa-ranking-star"></i><br>Leaderboard</button>
+		<button id="settingsButton"><i class="fa-solid fa-gears"></i><br>Settings</button>
+		<button id="logoutButton"><i class="fa-solid fa-right-from-bracket"></i><br>Log out</button>
+	</nav>
 
-	<main>
+	<main hidden>
 		<div id="classrooms">
 			<h2>My Classrooms</h2>
 			<div id="noClassrooms">
 				<button id="joinClassroom">Join a Classroom</button>
 
-				<div>
+				<div id="joinOptions" hidden>
 					<button id="withCode">Join with a code</button>
 					<button id="withQR">Join with a QR code</button>
-					<div id="codePopup">
+					<div id="codePopup" hidden>
 						<form id="enterCode">
-							<input type="text" placeholder="e.g. J6d9WB" required>
-							<button id="joinClassroom">Join Classroom*</button>
+							<label for="classroomCode">Classroom code</label>
+							<input id="classroomCode" type="text" placeholder="e.g. J6d9WB" required>
+							<button id="submitClassroomCode" type="submit">Join Classroom*</button>
 							<p>*Your teacher will accept your request</p>
 						</form>
 					</div>
-					<div id="scanQR">
-						<!-- Will add later -->
+					<div id="scanQR" hidden>
+						QR joining is coming soon.
 					</div>
 				</div>
 			</div>
@@ -54,10 +56,11 @@
 		</div>
 
 		<div id="dueSoon">
+			<h2>Due Soon</h2>
 			<div id="noneSoon">
-				<p><i class="fa-regular fa-face-grin"></i> YAY! you don't have anything due soon</p>
+				<p><i class="fa-regular fa-face-grin"></i> Assignments will appear here when classroom features are available.</p>
 			</div>
-			<div id="dueSoon">
+			<div id="dueSoonList">
 				
 			</div>
 		</div>
