@@ -237,3 +237,72 @@ main h2 {
 	}
 
 }
+
+.home-hero {
+	background: linear-gradient(125deg, #1d4ed8, #4338ca);
+	color: white;
+	padding: clamp(24px, 5vw, 48px);
+	border-radius: 24px;
+}
+
+.home-hero h1 {
+	font-size: clamp(26px, 4vw, 42px);
+	margin: 12px 0;
+}
+
+.home-hero button {
+	background: white;
+	color: #1d4ed8;
+	margin-top: 12px;
+}
+
+.home-overview {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+	gap: 16px;
+}
+
+.home-overview article, .home-panel {
+	background: white;
+	border: 1px solid var(--border);
+	border-radius: 20px;
+	padding: 24px;
+}
+
+.home-overview i {
+	color: var(--blue);
+	font-size: 24px;
+}
+
+.home-overview strong {
+	font-size: 30px;
+}
+
+.home-overview p, .home-panel p, #todayDate {
+	color: #526783;
+}
+
+#studyPlanForm {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+}
+
+#studyPlanForm label {
+	flex-basis: 100%;
+	font-weight: 600;
+}
+
+#studyGoal {
+	flex: 1 1 200px;
+	min-width: 0;
+	padding: 12px;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+}
+
+#clearGoal {
+	background: #eaf1ff;
+	color: #1d4ed8;
+}
