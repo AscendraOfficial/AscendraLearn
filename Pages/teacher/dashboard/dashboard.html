@@ -9,18 +9,19 @@
 		<script type="module" src="dashboard.js"></script>
 	</head>
 	<body>
-		<header>
+		<p id="sessionStatus" role="status">Checking your session…</p>
+		<header hidden>
 			<h2>Teacher Dashboard</h2>
 			<div id="greeting"></div>
 			<div id="currentDate"></div>
 			<div id="pfp"></div>
 
-			<h3>Teacher at <span id="school"></span></h3>
+			<h3>Teacher at <span id="school">School not connected</span></h3>
 		</header>
 
-		<nav>
-			<h2>AscendraLearn</h2>
-			<button id="homeButton" class="current"><i class="fa-solid fa-mug-saucer"></i><br>Home</button>
+		<nav id="sidebar" aria-label="Teacher navigation" hidden>
+			<h1>AscendraLearn</h1>
+			<button id="homeButton" class="current" aria-current="page"><i class="fa-solid fa-mug-saucer"></i><br>Home</button>
 			<button id="classroomButton"><i class="fa-solid fa-chalkboard"></i><br>My Classrooms</button>
 			<button id="assignmentsButton"><i class="fa-solid fa-stapler"></i><br>Assignments</button>
 			<button id="leaderboardButton"><i class="fa-solid fa-ranking-star"></i><br>Leaderboard</button>
@@ -29,20 +30,28 @@
 			<button id="logoutButton"><i class="fa-solid fa-right-from-bracket"></i><br>Log out</button>
 		</nav>
 
-		<main>
+		<main hidden>
+			<p id="previewNotice">Teacher dashboard preview — teacher permissions and classroom services are not enabled yet.</p>
+			<section id="overview" aria-label="Classroom overview">
+				<article><h3>Classrooms</h3><strong>—</strong></article>
+				<article><h3>Students</h3><strong>—</strong></article>
+				<article><h3>Active assignments</h3><strong>—</strong></article>
+				<article><h3>Pending requests</h3><strong>—</strong></article>
+			</section>
 			<div id="classrooms">
 				<div id="mostRClassroom">
 					<h2>Most Recently Used Classrooms</h2>
 
-					<div id="classroom1">
+					<p>No classroom data available yet.</p>
+					<div id="classroom1" hidden>
 						<h3 id="classroomName"></h3>
 						<div id="activityBadge"></div>
 						<p><strong><i class="fa-regular fa-circle-user"></i> <span id="studentCount"></span></strong></p>
-						<button id="manageClassroom"><i class="fa-solid fa-user-gear"></i> Manage <span id="classroomName"></span></button>
+						<button id="manageClassroom"><i class="fa-solid fa-user-gear"></i> Manage <span class="classroomName"></span></button>
 					</div>
 				</div>
 
-				<button id="seeMore"><span id="classroomNumber"></span> classrooms more</button>
+				<button id="seeMore" disabled><span id="classroomNumber"></span> classrooms more</button>
 			</div>
 
 			<div id="quickActions">
@@ -54,52 +63,53 @@
 				<button id="awardApoints">Award Ascendra Points</button>
 			</div>
 				<div id="Popups">
-					<div id="createClassPopup">
+					<dialog id="createClassPopup" aria-label="Teacher action">
 						<h2>Make Classroom</h2>
-						<input id="newName"type="text" placeholder="Classroom Name">
+						<input id="newName" aria-label="Classroom name" type="text" placeholder="Classroom Name">
 						<label for="NewGrade">Grade</label>
-						<input id="NewGrade "type="number">
-						<textarea id="newDesc" placeholder="Grade 4 morning class"></textarea>
+						<input id="NewGrade" min="1" max="12" type="number">
+						<textarea id="newDesc" aria-label="Description" placeholder="Grade 4 morning class"></textarea>
 
 						<button id="confirmMakeClassroom">Make Classroom</button>
 						<button id="cancelMakeClassroom">Cancel</button>
-					</div>
+					</dialog>
 
-					<div id="createAssignmentPopup">
+					<dialog id="createAssignmentPopup" aria-label="Teacher action">
 						<h2>Make Assignment</h2>
-						<!-- Chat can you add pick the grade -->
+						<label for="assignmentGrade">Grade</label>
+						<select id="assignmentGrade"><option value="">Choose grade</option><option value="1">Grade 1</option><option value="2">Grade 2</option><option value="3">Grade 3</option><option value="4">Grade 4</option><option value="5">Grade 5</option><option value="6">Grade 6</option><option value="7">Grade 7</option><option value="8">Grade 8</option><option value="9">Grade 9</option><option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option></select>
 						<input type="text" placeholder="Name" id="newAssignmentName">
-						<input type="date" id="newAssignmentName">
-						<input type="number" id="rewardPointsForAssignment">
+						<input type="date" id="assignmentDueDate" aria-label="Due date">
+						<input type="number" id="rewardPointsForAssignment" min="0" aria-label="Classroom points reward">
 						<h4>Assignment</h4>
 						<p>Enter the URL or file</p>
-						<input type="text" id="attachedURL" placeholder="URL">
-						<input type="file" id="attachedFile">
+						<input type="text" id="attachedURL" aria-label="Assignment URL" placeholder="URL">
+						<input type="file" id="attachedFile" aria-label="Assignment file" disabled>
 
 						<button id="confirmMakeAssignment">Make Assignment</button>
-						<button id="cancelMakeAssignment"></button>
-					</div>
+						<button id="cancelMakeAssignment">Cancel</button>
+					</dialog>
 
-					<div id="rewardApoints">
+					<dialog id="rewardApoints" aria-label="Teacher action">
 						<h2>Reward Ascendra Points</h2>
-						<input type="number"> Points
-						<!-- Chat can you add pick the person or multiple -->
+						<input type="number" min="1" aria-label="Points"> Points
+						<label>Select students (multiple allowed)<select multiple disabled><option>Classroom roster not available</option></select></label>
 						
 						<button id="confirmRewardAPoints">Reward Ascendra Points</button>
 						<button id="cancelRewardAPoints">Cancel</button>
-					</div>
+					</dialog>
 
-					<div id="rewardCpoints">
+					<dialog id="rewardCpoints" aria-label="Teacher action">
 						<h2>Reward Classroom Points</h2>
-						<input type="number"> Points
-						<!-- Chat can you add pick the person or multiple -->
+						<input type="number" min="1" aria-label="Points"> Points
+						<label>Select students (multiple allowed)<select multiple disabled><option>Classroom roster not available</option></select></label>
 
 						<button id="confirmRewardCPoints">Reward Classroom Points</button>
 						<button id="cancelRewardCPoints">Cancel</button>
-					</div>
+					</dialog>
 
 				</div>
-			</div>
+			<section class="teacher-panel"><h2>Recent activity</h2><p>Classroom activity will appear here once connected.</p></section>
 		</main>
 	</body>
 </html>
