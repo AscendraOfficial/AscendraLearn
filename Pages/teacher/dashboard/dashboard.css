@@ -1,0 +1,101 @@
+@import url("../../student/dashboard/dashboard.css");
+
+header h2 {
+	flex-basis: 100%;
+	margin: 0;
+}
+
+#currentDate, #school {
+	color: #526783;
+}
+
+#pfp {
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	border-radius: 50%;
+	background: #dbeafe;
+	color: #1d4ed8;
+	font-weight: 700;
+}
+
+#previewNotice {
+	background: #e0eaff;
+	border-radius: 12px;
+	padding: 16px;
+	margin: 0;
+}
+
+#overview {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+	gap: 16px;
+}
+
+#overview article, #quickActions, .teacher-panel {
+	background: white;
+	border: 1px solid var(--border);
+	border-radius: 20px;
+	padding: 24px;
+}
+
+#overview h3 {
+	margin-top: 0;
+	font-size: 16px;
+}
+
+#overview strong {
+	font-size: 32px;
+	color: var(--blue);
+}
+
+#quickActions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+#quickActions h3 {
+	flex-basis: 100%;
+	margin: 0 0 8px;
+}
+
+dialog {
+	width: min(480px, calc(100% - 32px));
+	max-height: 85vh;
+	overflow: auto;
+	border: 1px solid var(--border);
+	border-radius: 20px;
+	padding: 24px;
+	color: #172b4d;
+}
+
+dialog[open] {
+	display: grid;
+	gap: 12px;
+}
+
+dialog::backdrop {
+	background: #172b4d80;
+}
+
+dialog input, dialog select, dialog textarea {
+	width: 100%;
+	min-width: 0;
+	font: inherit;
+	padding: 12px;
+	border: 1px solid var(--border);
+	border-radius: 8px;
+}
+
+button:disabled {
+	opacity: .55;
+	cursor: not-allowed;
+}
+
+@media (max-width: 760px) {
+	#quickActions button {
+		flex: 1 1 180px;
+	}
+}
