@@ -21,7 +21,11 @@ async function verifySession() {
 
 		const data = await response.json();
 		try {
-			const setup = JSON.parse(localStorage.getItem("learnSetup:" + data.account_id) || "null");
+			const response = await fetch("https://ascendra-oc22.onrender.com/sync/learn/setup", {
+				headers: { Authorization: "Bearer " + token }
+			});
+			if (!response.ok) throw new Error("Setup lookup failed");
+			const { setup } = await response.json();
 			byId("school").textContent = setup?.role === "teacher" && setup.school ? setup.school : "School not connected";
 		} catch {
 			byId("school").textContent = "School not connected";
