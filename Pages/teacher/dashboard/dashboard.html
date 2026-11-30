@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Ascendra Learn | Teacher Dashboard</title>
+		<link rel="stylesheet" href="dashboard.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+		<script type="module" src="dashboard.js"></script>
+	</head>
+	<body>
+		<header>
+			<h2>Teacher Dashboard</h2>
+			<div id="greeting"></div>
+			<div id="currentDate"></div>
+			<div id="pfp"></div>
+
+			<h3>Teacher at <span id="school"></span></h3>
+		</header>
+
+		<nav>
+			<h2>AscendraLearn</h2>
+			<button id="homeButton" class="current"><i class="fa-solid fa-mug-saucer"></i><br>Home</button>
+			<button id="classroomButton"><i class="fa-solid fa-chalkboard"></i><br>My Classrooms</button>
+			<button id="assignmentsButton"><i class="fa-solid fa-stapler"></i><br>Assignments</button>
+			<button id="leaderboardButton"><i class="fa-solid fa-ranking-star"></i><br>Leaderboard</button>
+			<button id="messagesButton"><i class="fa-solid fa-comments"></i><br>Messages</button>
+			<button id="settingsButton"><i class="fa-solid fa-gears"></i><br>Settings</button>
+			<button id="logoutButton"><i class="fa-solid fa-right-from-bracket"></i><br>Log out</button>
+		</nav>
+
+		<main>
+			<div id="classrooms">
+				<div id="mostRClassroom">
+					<h2>Most Recently Used Classrooms</h2>
+
+					<div id="classroom1">
+						<h3 id="classroomName"></h3>
+						<div id="activityBadge"></div>
+						<p><strong><i class="fa-regular fa-circle-user"></i> <span id="studentCount"></span></strong></p>
+						<button id="manageClassroom"><i class="fa-solid fa-user-gear"></i> Manage <span id="classroomName"></span></button>
+					</div>
+				</div>
+
+				<button id="seeMore"><span id="classroomNumber"></span> classrooms more</button>
+			</div>
+
+			<div id="quickActions">
+				<h3>Quick Actions</h3>
+
+				<button id="createClassroom"><i class="fa-solid fa-plus"></i> Create Classroom</button>
+				<button id="createAssignment"><i class="fa-solid fa-plus"></i> Create Assignment</button>
+				<button id="awardCPoints">Award Classroom Points</button>
+				<button id="awardApoints">Award Ascendra Points</button>
+			</div>
+				<div id="Popups">
+					<div id="createClassPopup">
+						<h2>Make Classroom</h2>
+						<input id="newName"type="text" placeholder="Classroom Name">
+						<label for="NewGrade">Grade</label>
+						<input id="NewGrade "type="number">
+						<textarea id="newDesc" placeholder="Grade 4 morning class"></textarea>
+
+						<button id="confirmMakeClassroom">Make Classroom</button>
+						<button id="cancelMakeClassroom">Cancel</button>
+					</div>
+
+					<div id="createAssignmentPopup">
+						<h2>Make Assignment</h2>
+						<!-- Chat can you add pick the grade -->
+						<input type="text" placeholder="Name" id="newAssignmentName">
+						<input type="date" id="newAssignmentName">
+						<input type="number" id="rewardPointsForAssignment">
+						<h4>Assignment</h4>
+						<p>Enter the URL or file</p>
+						<input type="text" id="attachedURL" placeholder="URL">
+						<input type="file" id="attachedFile">
+
+						<button id="confirmMakeAssignment">Make Assignment</button>
+						<button id="cancelMakeAssignment"></button>
+					</div>
+
+					<div id="rewardApoints">
+						<h2>Reward Ascendra Points</h2>
+						<input type="number"> Points
+						<!-- Chat can you add pick the person or multiple -->
+						
+						<button id="confirmRewardAPoints">Reward Ascendra Points</button>
+						<button id="cancelRewardAPoints">Cancel</button>
+					</div>
+
+					<div id="rewardCpoints">
+						<h2>Reward Classroom Points</h2>
+						<input type="number"> Points
+						<!-- Chat can you add pick the person or multiple -->
+
+						<button id="confirmRewardCPoints">Reward Classroom Points</button>
+						<button id="cancelRewardCPoints">Cancel</button>
+					</div>
+
+				</div>
+			</div>
+		</main>
+	</body>
+</html>
