@@ -12,15 +12,27 @@ async function initialize() {
 		if (response.status === 401 || response.status === 403) return location.replace("../login/login.html");
 		if (!response.ok) throw new Error("Session failed");
 		const data = await response.json();
-		const key = "learnSetup:" + data.account_id;
+		const url = "https://ascendra-oc22.onrender.com/sync/learn/setup";
+		const headers = { Authorization: "Bearer " + token, "Content-Type": "application/json" };
+		const setupResponse = await fetch(url, { headers });
+		if (!setupResponse.ok) throw new Error("Setup lookup failed");
+		const { setup } = await setupResponse.json();
+		if (["student", "teacher"].includes(setup?.role)) {
+			return location.replace("../../" + setup.role + "/dashboard/dashboard.html");
+		}
 		form.hidden = false;
 		status.textContent = "";
-		form.addEventListener("submit", event => {
+		form.addEventListener("submit", async event => {
 			event.preventDefault();
 			const role = new FormData(form).get("role");
 			if (!["student", "teacher"].includes(role)) return;
 			try {
-				localStorage.setItem(key, JSON.stringify({ role, school: document.getElementById("school").value.trim() }));
+				const response = await fetch(url, {
+					method: "PUT",
+					headers,
+					body: JSON.stringify({ role, school: document.getElementById("school").value.trim() })
+				});
+				if (!response.ok) throw new Error("Setup save failed");
 				location.replace("../../" + role + "/dashboard/dashboard.html");
 			} catch {
 				status.textContent = "Could not save your setup.";
