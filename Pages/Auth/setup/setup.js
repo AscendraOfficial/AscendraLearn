@@ -14,9 +14,19 @@ async function initialize() {
 		const data = await response.json();
 		const url = "https://ascendra-oc22.onrender.com/sync/learn/setup";
 		const headers = { Authorization: "Bearer " + token, "Content-Type": "application/json" };
-		const setupResponse = await fetch(url, { headers });
-		if (!setupResponse.ok) throw new Error("Setup lookup failed");
-		const { setup } = await setupResponse.json();
+		let setup;
+		try {
+			const setupResponse = await fetch(url, { headers });
+			if (!setupResponse.ok) throw new Error("Setup lookup failed");
+			({ setup } = await setupResponse.json());
+		} catch {
+			status.textContent = "Global setup is temporarily unavailable. You can still use the student dashboard.";
+			const link = document.createElement("a");
+			link.href = "../../student/dashboard/dashboard.html";
+			link.textContent = "Continue to student dashboard";
+			status.after(link);
+			return;
+		}
 		if (["student", "teacher"].includes(setup?.role)) {
 			return location.replace("../../" + setup.role + "/dashboard/dashboard.html");
 		}
