@@ -20,15 +20,7 @@ if (loginForm) {
 				localStorage.setItem("ACCOUNT_ID", data.account_id);
 				localStorage.setItem("USERNAME", data.username);
 				localStorage.setItem("AUTH_TOKEN", data.token);
-				let setup;
-				try {
-					setup = JSON.parse(localStorage.getItem("learnSetup:" + data.account_id) || "null");
-				} catch {
-					setup = null;
-				}
-				window.location.href = ["student", "teacher"].includes(setup?.role)
-					? "../../" + setup.role + "/dashboard/dashboard.html"
-					: "../setup/setup.html";
+				window.location.href = "../setup/setup.html";
 			} else {
 				alert("Login failed!");
 			}
