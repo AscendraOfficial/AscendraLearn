@@ -20,6 +20,12 @@ async function verifySession() {
 		if (!response.ok) throw new Error("Session request failed");
 
 		const data = await response.json();
+		try {
+			const setup = JSON.parse(localStorage.getItem("learnSetup:" + data.account_id) || "null");
+			byId("school").textContent = setup?.role === "teacher" && setup.school ? setup.school : "School not connected";
+		} catch {
+			byId("school").textContent = "School not connected";
+		}
 		const hour = new Date().getHours();
 		const greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
 		byId("greeting").textContent = greeting + ", " + data.username;
