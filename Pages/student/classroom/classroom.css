@@ -1,0 +1,42 @@
+@import url("../dashboard/dashboard.css");
+
+.classroom-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	margin-bottom: 24px;
+}
+
+.classroom-tabs button {
+	padding: 12px 18px;
+	border: 1px solid #dbe4ef;
+	border-radius: 10px;
+	background: white;
+	color: #2457a7;
+	cursor: pointer;
+}
+
+.classroom-tabs button[aria-pressed="true"] {
+	background: #2457a7;
+	color: white;
+}
+
+.classroom-panel article {
+	padding: 18px;
+	margin-bottom: 14px;
+	border-radius: 12px;
+	background: var(--card, white);
+	border: 1px solid #dbe4ef;
+}
+
+.classroom-panel table {
+	width: 100%;
+	border-collapse: collapse;
+	text-align: left;
+}
+
+.classroom-panel th,
+.classroom-panel td {
+	padding: 14px;
+	border: none;
+}
