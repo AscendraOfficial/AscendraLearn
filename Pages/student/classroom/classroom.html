@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<title>Ascendra Learn | <!-- Name of classroom --></title>
+	</head>
+	<body>
+		<header>
+			<h1><span id="headerClassroomName"></span>'s class</h1>
+			<p><strong>Subjects: <span id="subjectHeader"></span></strong></p>
+			<p><strong><span id="TeacherName"></span></strong></p>
+		</header>
+
+		<nav hidden id="sidebar" aria-label="Main navigation">
+			<h1>AscendraLearn</h1>
+			<button id="homeButton"><i class="fa-solid fa-mug-saucer"></i><br>Home</button>
+			<button id="classroomButton" class="current" aria-current="page"><i class="fa-solid fa-chalkboard"></i><br>My Classrooms</button>
+			<button id="leaderboardButton"><i class="fa-solid fa-ranking-star"></i><br>Leaderboard</button>
+			<button id="messagesButton"><i class="fa-solid fa-comments"></i><br>Messages</button>
+			<button id="settingsButton"><i class="fa-solid fa-gears"></i><br>Settings</button>
+			<button id="logoutButton"><i class="fa-solid fa-right-from-bracket"></i><br>Log out</button>
+		</nav>
+		
+		<section id="tabs">
+
+			<div id="Announcements">
+				<h2>Assignments</h2>
+				<div id="turnedIn">
+					<h3>Turned In</h3>
+				</div>
+
+				<div id="current">
+					<h4>Current</h4>
+
+					<div id="assignment1">
+						<h5 id="assignment1Name"></h5>
+						<p><strong>Due <span id="assignment1dueDate"></span></strong></p>
+						<a href=""><i class="fa-solid fa-link"></i><span id="assignment1projectName"></span></a> <!-- Link of project-->
+
+						<div id="optional1">
+							<div id="rubric1"></div>
+						</div>
+						<p id="points1"></p>
+					</div>
+					<div id="assignment2">
+						<h5 id="assignment2name"></h5>
+						<p><strong>Due <span id="assignment2dueDate"></span></strong></p>
+						<a href=""><i class="fa-solid fa-link"></i><span id="assignment2projectName"></span></a>
+						<div id="optional2">
+							<div id="rubric3"></div>
+						</div>
+						<p id="points2"></p>
+					</div>
+					<div id="assignment3">
+						<h5 id="assignment3name"></h5>
+						<p><strong>Due <span id="assignment3dueDate"></span></strong></p>
+						<a href=""><i class="fa-solid fa-link"></i><span id="assignment3projectName"></span></a>
+						<div id="optional3">
+							<div id="rubric3"></div>
+						</div>
+						<p id="points3"></p>
+					</div>
+					<div id="assignment4">
+						<h5 id="assignment4name"></h5>
+						<p><strong>Due <span id="assignment4dueDate"></span></strong></p>
+						<a href=""><i class="fa-solid fa-link"></i><span id="assignment4projectName"></span></a>
+						<div id="optional4">
+							<div id="rubric4"></div>
+						</div>
+						<p id="points4"></p>
+					</div>
+					<div id="assignment5">
+						<h5 id="assignment5name"></h5>
+						<p><strong>Due <span id="assignment5dueDate"></span></strong></p>
+						<a href=""><i class="fa-solid fa-link"></i><span id="assignment5projectName"></span></a>
+						<div id="optional4">
+							<div id="rubric4"></div>
+						</div>
+						<p id="points5"></p>
+					</div>
+
+					<button id="seeMore"><span id="extraCurrentAssignments"></span>more</button>
+				</div>
+
+				<div id="dueSoon"> <!-- Will appear here when assignment is due in 3 days or less -->
+					<h4>Due Soon</h4>
+
+					<div id="assignment1">
+						<h5 id="assignment1Name"></h5>
+						<p><strong>Due <span id="assignment1dueDate"></span></strong></p>
+						<a href=""><i class="fa-solid fa-link"></i><span id="assignment1projectName"></span></a> <!-- Link of project-->
+
+						<div id="optional1">
+							<div id="rubric1"></div>
+						</div>
+						<p id="points1"></p>
+					</div>
+					<div id="assignment2">
+						<h5 id="assignment2name"></h5>
+						<p><strong>Due <span id="assignment2dueDate"></span></strong></p>
+						<a href=""><i class="fa-solid fa-link"></i><span id="assignment2projectName"></span></a>
+						<div id="optional2">
+							<div id="rubric3"></div>
+						</div>
+						<p id="points2"></p>
+					</div>
+					<div id="assignment3">
+						<h5 id="assignment3name"></h5>
+						<p><strong>Due <span id="assignment3dueDate"></span></strong></p>
+						<a href=""><i class="fa-solid fa-link"></i><span id="assignment3projectName"></span></a>
+						<div id="optional3">
+							<div id="rubric3"></div>
+						</div>
+						<p id="points3"></p>
+					</div>
+					<div id="assignment4">
+						<h5 id="assignment4name"></h5>
+						<p><strong>Due <span id="assignment4dueDate"></span></strong></p>
+						<a href=""><i class="fa-solid fa-link"></i><span id="assignment4projectName"></span></a>
+						<div id="optional4">
+							<div id="rubric4"></div>
+						</div>
+						<p id="points4"></p>
+					</div>
+					<div id="assignment5">
+						<h5 id="assignment5name"></h5>
+						<p><strong>Due <span id="assignment5dueDate"></span></strong></p>
+						<a href=""><i class="fa-solid fa-link"></i><span id="assignment5projectName"></span></a>
+						<div id="optional4">
+							<div id="rubric4"></div>
+						</div>
+						<p id="points5"></p>
+					</div>
+				</div>
+
+				<div id="overdue">
+					<h4>Overdue</h4>
+
+					<div id="assignment1">
+						<h5 id="assignment1Name"></h5>
+						<p><strong>Due <span id="assignment1dueDate"></span></strong></p>
+						<a href=""><i class="fa-solid fa-link"></i><span id="assignment1projectName"></span></a> <!-- Link of project-->
+
+						<div id="optional1">
+							<div id="rubric1"></div>
+						</div>
+						<p id="points1"></p>
+					</div>
+					<div id="assignment2">
+						<h5 id="assignment2name"></h5>
+						<p><strong>Due <span id="assignment2dueDate"></span></strong></p>
+						<a href=""><i class="fa-solid fa-link"></i><span id="assignment2projectName"></span></a>
+						<div id="optional2">
+							<div id="rubric3"></div>
+						</div>
+						<p id="points2"></p>
+					</div>
+					<div id="assignment3">
+						<h5 id="assignment3name"></h5>
+						<p><strong>Due <span id="assignment3dueDate"></span></strong></p>
+						<a href=""><i class="fa-solid fa-link"></i><span id="assignment3projectName"></span></a>
+						<div id="optional3">
+							<div id="rubric3"></div>
+						</div>
+						<p id="points3"></p>
+					</div>
+					<div id="assignment4">
+						<h5 id="assignment4name"></h5>
+						<p><strong>Due <span id="assignment4dueDate"></span></strong></p>
+						<a href=""><i class="fa-solid fa-link"></i><span id="assignment4projectName"></span></a>
+						<div id="optional4">
+							<div id="rubric4"></div>
+						</div>
+						<p id="points4"></p>
+					</div>
+					<div id="assignment5">
+						<h5 id="assignment5name"></h5>
+						<p><strong>Due <span id="assignment5dueDate"></span></strong></p>
+						<a href=""><i class="fa-solid fa-link"></i><span id="assignment5projectName"></span></a>
+						<div id="optional4">
+							<div id="rubric4"></div>
+						</div>
+						<p id="points5"></p>
+					</div>
+				</div>
+
+				<div id="personallyAssigned">
+					<h4>Personally Assigned</h4>
+
+					<div id="assignment1">
+						<h5 id="assignment1Name"></h5>
+						<p><strong>Due <span id="assignment1dueDate"></span></strong></p>
+						<a href=""><i class="fa-solid fa-link"></i><span id="assignment1projectName"></span></a> <!-- Link of project-->
+
+						<div id="optional1">
+							<div id="rubric1"></div>
+						</div>
+						<p id="points1"></p>
+					</div>
+					<div id="assignment2">
+						<h5 id="assignment2name"></h5>
+						<p><strong>Due <span id="assignment2dueDate"></span></strong></p>
+						<a href=""><i class="fa-solid fa-link"></i><span id="assignment2projectName"></span></a>
+						<div id="optional2">
+							<div id="rubric3"></div>
+						</div>
+						<p id="points2"></p>
+					</div>
+					<div id="assignment3">
+						<h5 id="assignment3name"></h5>
+						<p><strong>Due <span id="assignment3dueDate"></span></strong></p>
+						<a href=""><i class="fa-solid fa-link"></i><span id="assignment3projectName"></span></a>
+						<div id="optional3">
+							<div id="rubric3"></div>
+						</div>
+						<p id="points3"></p>
+					</div>
+					<div id="assignment4">
+						<h5 id="assignment4name"></h5>
+						<p><strong>Due <span id="assignment4dueDate"></span></strong></p>
+						<a href=""><i class="fa-solid fa-link"></i><span id="assignment4projectName"></span></a>
+						<div id="optional4">
+							<div id="rubric4"></div>
+						</div>
+						<p id="points4"></p>
+					</div>
+					<div id="assignment5">
+						<h5 id="assignment5name"></h5>
+						<p><strong>Due <span id="assignment5dueDate"></span></strong></p>
+						<a href=""><i class="fa-solid fa-link"></i><span id="assignment5projectName"></span></a>
+						<div id="optional4">
+							<div id="rubric4"></div>
+						</div>
+						<p id="points5"></p>
+					</div>
+				</div>
+
+		</section>
+
+	</body>
+</html>
