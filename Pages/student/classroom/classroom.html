@@ -1,15 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<title>Ascendra Learn | <!-- Name of classroom --></title>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Ascendra Learn | Classroom</title>
+		<link rel="stylesheet" href="classroom.css">
+		<script type="module" src="classroom.js"></script>
 	</head>
 	<body>
-		<header>
-			<h1><span id="headerClassroomName"></span>'s class</h1>
-			<p><strong>Subjects: <span id="subjectHeader"></span></strong></p>
-			<p><strong><span id="TeacherName"></span></strong></p>
+		<p id="sessionStatus" role="status">Checking your session…</p>
+		<header hidden>
+			<h1 id="headerClassroomName">Classroom</h1>
+			<p id="subjectHeader"></p>
+			<p id="TeacherName"></p>
 		</header>
-
 		<nav hidden id="sidebar" aria-label="Main navigation">
 			<h1>AscendraLearn</h1>
 			<button id="homeButton"><i class="fa-solid fa-mug-saucer"></i><br>Home</button>
@@ -19,236 +23,33 @@
 			<button id="settingsButton"><i class="fa-solid fa-gears"></i><br>Settings</button>
 			<button id="logoutButton"><i class="fa-solid fa-right-from-bracket"></i><br>Log out</button>
 		</nav>
-		
-		<section id="tabs">
-
-			<div id="Announcements">
+		<main hidden id="classroomMain">
+			<nav class="classroom-tabs" aria-label="Classroom sections">
+				<button data-panel="assignments" aria-pressed="true">Assignments</button>
+				<button data-panel="announcements" aria-pressed="false">Announcements</button>
+				<button data-panel="leaderboard" aria-pressed="false">Leaderboard</button>
+				<button data-panel="people" aria-pressed="false">People</button>
+			</nav>
+			<section id="assignments" class="classroom-panel">
 				<h2>Assignments</h2>
-				<div id="turnedIn">
-					<h3>Turned In</h3>
-				</div>
-
-				<div id="current">
-					<h4>Current</h4>
-
-					<div id="assignment1">
-						<h5 id="assignment1Name"></h5>
-						<p><strong>Due <span id="assignment1dueDate"></span></strong></p>
-						<a href=""><i class="fa-solid fa-link"></i><span id="assignment1projectName"></span></a> <!-- Link of project-->
-
-						<div id="optional1">
-							<div id="rubric1"></div>
-						</div>
-						<p id="points1"></p>
-					</div>
-					<div id="assignment2">
-						<h5 id="assignment2name"></h5>
-						<p><strong>Due <span id="assignment2dueDate"></span></strong></p>
-						<a href=""><i class="fa-solid fa-link"></i><span id="assignment2projectName"></span></a>
-						<div id="optional2">
-							<div id="rubric3"></div>
-						</div>
-						<p id="points2"></p>
-					</div>
-					<div id="assignment3">
-						<h5 id="assignment3name"></h5>
-						<p><strong>Due <span id="assignment3dueDate"></span></strong></p>
-						<a href=""><i class="fa-solid fa-link"></i><span id="assignment3projectName"></span></a>
-						<div id="optional3">
-							<div id="rubric3"></div>
-						</div>
-						<p id="points3"></p>
-					</div>
-					<div id="assignment4">
-						<h5 id="assignment4name"></h5>
-						<p><strong>Due <span id="assignment4dueDate"></span></strong></p>
-						<a href=""><i class="fa-solid fa-link"></i><span id="assignment4projectName"></span></a>
-						<div id="optional4">
-							<div id="rubric4"></div>
-						</div>
-						<p id="points4"></p>
-					</div>
-					<div id="assignment5">
-						<h5 id="assignment5name"></h5>
-						<p><strong>Due <span id="assignment5dueDate"></span></strong></p>
-						<a href=""><i class="fa-solid fa-link"></i><span id="assignment5projectName"></span></a>
-						<div id="optional4">
-							<div id="rubric4"></div>
-						</div>
-						<p id="points5"></p>
-					</div>
-
-					<button id="seeMore"><span id="extraCurrentAssignments"></span>more</button>
-				</div>
-
-				<div id="dueSoon"> <!-- Will appear here when assignment is due in 3 days or less -->
-					<h4>Due Soon</h4>
-
-					<div id="assignment1">
-						<h5 id="assignment1Name"></h5>
-						<p><strong>Due <span id="assignment1dueDate"></span></strong></p>
-						<a href=""><i class="fa-solid fa-link"></i><span id="assignment1projectName"></span></a> <!-- Link of project-->
-
-						<div id="optional1">
-							<div id="rubric1"></div>
-						</div>
-						<p id="points1"></p>
-					</div>
-					<div id="assignment2">
-						<h5 id="assignment2name"></h5>
-						<p><strong>Due <span id="assignment2dueDate"></span></strong></p>
-						<a href=""><i class="fa-solid fa-link"></i><span id="assignment2projectName"></span></a>
-						<div id="optional2">
-							<div id="rubric3"></div>
-						</div>
-						<p id="points2"></p>
-					</div>
-					<div id="assignment3">
-						<h5 id="assignment3name"></h5>
-						<p><strong>Due <span id="assignment3dueDate"></span></strong></p>
-						<a href=""><i class="fa-solid fa-link"></i><span id="assignment3projectName"></span></a>
-						<div id="optional3">
-							<div id="rubric3"></div>
-						</div>
-						<p id="points3"></p>
-					</div>
-					<div id="assignment4">
-						<h5 id="assignment4name"></h5>
-						<p><strong>Due <span id="assignment4dueDate"></span></strong></p>
-						<a href=""><i class="fa-solid fa-link"></i><span id="assignment4projectName"></span></a>
-						<div id="optional4">
-							<div id="rubric4"></div>
-						</div>
-						<p id="points4"></p>
-					</div>
-					<div id="assignment5">
-						<h5 id="assignment5name"></h5>
-						<p><strong>Due <span id="assignment5dueDate"></span></strong></p>
-						<a href=""><i class="fa-solid fa-link"></i><span id="assignment5projectName"></span></a>
-						<div id="optional4">
-							<div id="rubric4"></div>
-						</div>
-						<p id="points5"></p>
-					</div>
-				</div>
-
-				<div id="overdue">
-					<h4>Overdue</h4>
-
-					<div id="assignment1">
-						<h5 id="assignment1Name"></h5>
-						<p><strong>Due <span id="assignment1dueDate"></span></strong></p>
-						<a href=""><i class="fa-solid fa-link"></i><span id="assignment1projectName"></span></a> <!-- Link of project-->
-
-						<div id="optional1">
-							<div id="rubric1"></div>
-						</div>
-						<p id="points1"></p>
-					</div>
-					<div id="assignment2">
-						<h5 id="assignment2name"></h5>
-						<p><strong>Due <span id="assignment2dueDate"></span></strong></p>
-						<a href=""><i class="fa-solid fa-link"></i><span id="assignment2projectName"></span></a>
-						<div id="optional2">
-							<div id="rubric3"></div>
-						</div>
-						<p id="points2"></p>
-					</div>
-					<div id="assignment3">
-						<h5 id="assignment3name"></h5>
-						<p><strong>Due <span id="assignment3dueDate"></span></strong></p>
-						<a href=""><i class="fa-solid fa-link"></i><span id="assignment3projectName"></span></a>
-						<div id="optional3">
-							<div id="rubric3"></div>
-						</div>
-						<p id="points3"></p>
-					</div>
-					<div id="assignment4">
-						<h5 id="assignment4name"></h5>
-						<p><strong>Due <span id="assignment4dueDate"></span></strong></p>
-						<a href=""><i class="fa-solid fa-link"></i><span id="assignment4projectName"></span></a>
-						<div id="optional4">
-							<div id="rubric4"></div>
-						</div>
-						<p id="points4"></p>
-					</div>
-					<div id="assignment5">
-						<h5 id="assignment5name"></h5>
-						<p><strong>Due <span id="assignment5dueDate"></span></strong></p>
-						<a href=""><i class="fa-solid fa-link"></i><span id="assignment5projectName"></span></a>
-						<div id="optional4">
-							<div id="rubric4"></div>
-						</div>
-						<p id="points5"></p>
-					</div>
-				</div>
-
-				<div id="personallyAssigned">
-					<h4>Personally Assigned</h4>
-
-					<div id="assignment1">
-						<h5 id="assignment1Name"></h5>
-						<p><strong>Due <span id="assignment1dueDate"></span></strong></p>
-						<a href=""><i class="fa-solid fa-link"></i><span id="assignment1projectName"></span></a> <!-- Link of project-->
-
-						<div id="optional1">
-							<div id="rubric1"></div>
-						</div>
-						<p id="points1"></p>
-					</div>
-					<div id="assignment2">
-						<h5 id="assignment2name"></h5>
-						<p><strong>Due <span id="assignment2dueDate"></span></strong></p>
-						<a href=""><i class="fa-solid fa-link"></i><span id="assignment2projectName"></span></a>
-						<div id="optional2">
-							<div id="rubric3"></div>
-						</div>
-						<p id="points2"></p>
-					</div>
-					<div id="assignment3">
-						<h5 id="assignment3name"></h5>
-						<p><strong>Due <span id="assignment3dueDate"></span></strong></p>
-						<a href=""><i class="fa-solid fa-link"></i><span id="assignment3projectName"></span></a>
-						<div id="optional3">
-							<div id="rubric3"></div>
-						</div>
-						<p id="points3"></p>
-					</div>
-					<div id="assignment4">
-						<h5 id="assignment4name"></h5>
-						<p><strong>Due <span id="assignment4dueDate"></span></strong></p>
-						<a href=""><i class="fa-solid fa-link"></i><span id="assignment4projectName"></span></a>
-						<div id="optional4">
-							<div id="rubric4"></div>
-						</div>
-						<p id="points4"></p>
-					</div>
-					<div id="assignment5">
-						<h5 id="assignment5name"></h5>
-						<p><strong>Due <span id="assignment5dueDate"></span></strong></p>
-						<a href=""><i class="fa-solid fa-link"></i><span id="assignment5projectName"></span></a>
-						<div id="optional4">
-							<div id="rubric4"></div>
-						</div>
-						<p id="points5"></p>
-					</div>
-				</div>
-
-			<div id="announcements">
-				<div id="current"></div>
-
-				<div id="archived"></div>
-			</div>
-
-			<div id="leaerboard">
-				<!-- Chat can u make a table with no border here -->
-			</div>
-
-			<div id="people">
-				
-			</div>
-
-		</section>
-
+				<article><h3>Turned In</h3><div id="assignmentGroup0">No assignments yet.</div></article>
+				<article><h3>Current</h3><div id="assignmentGroup1">No assignments yet.</div></article>
+				<article><h3>Due Soon</h3><div id="assignmentGroup2">No assignments yet.</div></article>
+				<article><h3>Overdue</h3><div id="assignmentGroup3">No assignments yet.</div></article>
+				<article><h3>Personally Assigned</h3><div id="assignmentGroup4">No assignments yet.</div></article>
+			</section>
+			<section id="announcements" class="classroom-panel" hidden>
+				<h2>Announcements</h2>
+				<p>No announcements yet.</p>
+			</section>
+			<section id="leaderboard" class="classroom-panel" hidden>
+				<h2>Leaderboard</h2>
+				<table><thead><tr><th>Rank</th><th>Student</th><th>Points</th></tr></thead><tbody><tr><td colspan="3">No results yet.</td></tr></tbody></table>
+			</section>
+			<section id="people" class="classroom-panel" hidden>
+				<h2>People</h2>
+				<p>Classroom membership is not connected yet.</p>
+			</section>
+		</main>
 	</body>
 </html>
