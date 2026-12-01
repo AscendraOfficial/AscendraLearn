@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>Ascendra Learn | My Classrooms</title>
+		<link rel="stylesheet" href="classrooms.css">
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+		<script type="module" src="classrooms.js"></script>
+	</head>
+	<body>
+		<p id="sessionStatus" role="status">Checking your session…</p>
+		<nav hidden id="sidebar" aria-label="Main navigation">
+			<h1>AscendraLearn</h1>
+			<button id="homeButton"><i class="fa-solid fa-mug-saucer"></i><br>Home</button>
+			<button id="classroomButton" class="current" aria-current="page"><i class="fa-solid fa-chalkboard"></i><br>My Classrooms</button>
+			<button id="leaderboardButton"><i class="fa-solid fa-ranking-star"></i><br>Leaderboard</button>
+			<button id="messagesButton"><i class="fa-solid fa-comments"></i><br>Messages</button>
+			<button id="settingsButton"><i class="fa-solid fa-gears"></i><br>Settings</button>
+			<button id="logoutButton"><i class="fa-solid fa-right-from-bracket"></i><br>Log out</button>
+		</nav>
+		<main hidden>
+		<h2>My Classrooms</h2>
+		<p id="classroomCount">Classroom data is not available yet.</p>
+		<label for="classroomSearch">Search classrooms</label>
+		<input id="classroomSearch" type="search" placeholder="Search your classrooms" disabled>
+
+		<div id="noClassrooms">
+			<button id="joinClassroom" aria-expanded="false" aria-controls="joinOptions">Join a Classroom</button>
+
+			<div id="joinOptions" hidden>
+				<button id="withCode">Join with a code</button>
+				<button id="withQR">Join with a QR code</button>
+				<div id="codePopup" hidden>
+					<form id="enterCode">
+						<label for="classroomCode">Classroom code</label>
+						<input id="classroomCode" type="text" placeholder="e.g. J6d9WB" required>
+						<button id="submitClassroomCode" type="submit">Join Classroom*</button>
+						<p>*Your teacher will review your request</p>
+					</form>
+				</div>
+				<div id="scanQR" hidden>
+					QR joining is coming soon.
+				</div>
+			</div>
+		</div>
+
+		<div id="dueSoon">
+			<h2>Due Soon</h2>
+			<div id="noneSoon">
+				<p><i class="fa-regular fa-face-grin"></i> Assignments will appear here when classroom features are available.</p>
+			</div>
+			<div id="dueSoonList">
+				
+			</div>
+		</div>
+
+		<div id="classrooms">
+			<button id="seeMore" hidden><span id="extraClassrooms"></span>more</button>
+		</div>
+		
+		</main>
+	</body>
+</html>

@@ -1,0 +1,51 @@
+@import url("../dashboard/dashboard.css");
+
+main {
+	max-width: 1500px;
+	align-content: start;
+}
+
+main > h2 {
+	font-size: 30px;
+	margin: 0;
+}
+
+#classroomCount {
+	color: #526783;
+	margin: 0;
+}
+
+#classroomSearch {
+	width: 100%;
+	max-width: 480px;
+	padding: 14px 16px;
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	background: white;
+	color: #172b4d;
+}
+
+#classroomSearch:disabled {
+	opacity: 0.65;
+	cursor: not-allowed;
+}
+
+main > label {
+	font-weight: 600;
+	margin-bottom: -16px;
+}
+
+#noClassrooms {
+	background: white;
+	padding: 32px 20px;
+}
+
+#classrooms:has(> button[hidden]:only-child) {
+	display: none;
+}
+
+@media (max-width: 760px) {
+	main > h2 {
+		font-size: 25px;
+	}
+}
